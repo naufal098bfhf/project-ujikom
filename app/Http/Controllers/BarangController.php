@@ -238,4 +238,22 @@ return redirect()
 );
 
     }
+    public function searchBarang(Request $request)
+{
+    $search = $request->search;
+
+    $barangs = Barang::where(
+            'nama_barang',
+            'like',
+            '%' . $search . '%'
+        )
+        ->select(
+            'id',
+            'nama_barang'
+        )
+        ->limit(10)
+        ->get();
+
+    return response()->json($barangs);
+}
 }

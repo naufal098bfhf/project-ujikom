@@ -30,4 +30,8 @@ Route::middleware(['auth'])->group(function () {
 
 });
 
+Route::get(
+    '/search-barang',
+    [BarangController::class, 'searchBarang']
+)->name('search.barang');
 require __DIR__.'/auth.php';

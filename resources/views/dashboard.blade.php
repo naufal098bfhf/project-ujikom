@@ -176,12 +176,18 @@
                         Cari Barang
                     </label>
 
-                    <input
-                        type="text"
-                        name="search"
-                        value="{{ request('search') }}"
-                        class="form-control custom-input"
-                        placeholder="Masukkan nama barang...">
+                    <div class="position-relative">
+
+    <input
+        type="text"
+        id="searchInput"
+        name="search"
+        value="{{ request('search') }}"
+        autocomplete="off"
+        class="form-control custom-input"
+        placeholder="Masukkan nama barang...">
+
+</div>
 
                 </div>
 
@@ -191,26 +197,27 @@
                         Kategori
                     </label>
 
-                    <select
-                        name="kategori"
-                        class="form-select custom-input">
+                   <select
+    id="kategoriSelect"
+    name="kategori"
+    class="form-select custom-input">
 
-                        <option value="">
-                            Semua Kategori
-                        </option>
+    <option value="">
+        Semua Kategori
+    </option>
 
-                        @foreach($kategoris as $kategori)
+    @foreach($kategoris as $kategori)
 
-                        <option value="{{ $kategori->id }}"
-                            {{ request('kategori') == $kategori->id ? 'selected' : '' }}>
+    <option value="{{ $kategori->id }}"
+        {{ request('kategori') == $kategori->id ? 'selected' : '' }}>
 
-                            {{ $kategori->nama_kategori }}
+        {{ $kategori->nama_kategori }}
 
-                        </option>
+    </option>
 
-                        @endforeach
+    @endforeach
 
-                    </select>
+</select>
 
                 </div>
 
@@ -416,7 +423,7 @@
         {{ $barangs->links() }}
     </div>
 
-</div>a
+</div>
 
         </div>
 
@@ -426,9 +433,9 @@
 
 </div>
 <script>
-
 document.addEventListener('DOMContentLoaded', function () {
 
+    // Konfirmasi Hapus
     document.querySelectorAll('.delete-form').forEach(form => {
 
         form.addEventListener('submit', function(e) {
@@ -452,7 +459,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 cancelButtonColor: '#64748b'
             }).then((result) => {
 
-                if (result.isConfirmed) {
+                if(result.isConfirmed){
                     form.submit();
                 }
 
@@ -462,8 +469,41 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-});
+    // Auto Search Barang
+    const searchInput = document.getElementById('searchInput');
 
+    if(searchInput){
+
+        let timer;
+
+        searchInput.addEventListener('input', function(){
+
+            clearTimeout(timer);
+
+            timer = setTimeout(() => {
+
+                this.form.submit();
+
+            }, 300);
+
+        });
+
+    }
+
+    // Auto Filter Kategori
+    const kategoriSelect = document.getElementById('kategoriSelect');
+
+    if(kategoriSelect){
+
+        kategoriSelect.addEventListener('change', function(){
+
+            this.form.submit();
+
+        });
+
+    }
+
+});
 </script>
 
 @endsection
